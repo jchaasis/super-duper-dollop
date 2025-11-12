@@ -1,0 +1,62 @@
+---
+description: Maintain high code quality standards through consistent error handling, documentation, and naming conventions
+alwaysApply: true
+globs: ["**/*.ts", "**/*.tsx"]
+tags: [Code Quality, Standards, Best Practices]
+priority: 2
+version: 1.0.0
+---
+
+# Code Quality Standards
+
+## Context
+Maintain consistent code quality across the project through standardized error handling, documentation, naming conventions, and import organization.
+
+## Requirements
+
+### Error Handling
+- Always use try/catch for async operations
+- Provide meaningful error messages
+- Log errors appropriately (console.error in development)
+
+### Comments and Documentation
+- Add JSDoc comments to all exported functions and components
+- Explain complex logic with inline comments
+- Keep comments up-to-date with code changes
+
+### Naming Conventions
+- Use PascalCase for components: `ProjectCard`, `AboutSection`
+- Use camelCase for functions and variables: `getAboutData`, `isHovered`
+- Use descriptive names that explain purpose
+- Use kebab-case for file names: `project-card.tsx`, `about-section.tsx`
+
+### Import Organization
+- Group imports: external packages, then internal modules
+- Use absolute imports with `@/` prefix: `import { cn } from "@/lib/utils"`
+- Separate type imports: `import type { Project } from "@/types"`
+
+## Examples
+
+```typescript
+// Good: JSDoc comment with error handling
+/**
+ * Server Action to fetch about section data
+ * Currently reads from JSON file, can be migrated to Supabase later
+ */
+export async function getAbout(): Promise<AboutData> {
+  try {
+    return await getAboutData();
+  } catch (error) {
+    console.error("Error fetching about data:", error);
+    throw new Error("Failed to fetch about data");
+  }
+}
+
+// Good: Import organization
+import Image from "next/image";
+import { ExternalLink, Github } from "lucide-react";
+
+import { TechnologyPill } from "@/components/shared";
+import type { Project } from "@/types";
+import { cn } from "@/lib/utils";
+```
